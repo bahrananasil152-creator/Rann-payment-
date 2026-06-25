@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ran Payment - Upgrade Premium Plus</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #111;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: #d9d9d9;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #ddd;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: transparent;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #1a1a1a;
+      border-color: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome h1 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .welcome p {
+      color: #bfbfbf;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #141414;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #f2f2f2;
+      font-size: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #151515, #101010);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+
+    .stat-title {
+      font-size: 13px;
+      color: #b8b8b8;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 13px;
+      color: #a6a6a6;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: #c8c8c8;
+      line-height: 1.7;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-dark {
+      background: #1a1a1a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn-dark:hover {
+      background: #202020;
+    }
+
+    .mini-status {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: #131313;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .status-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .status-item span {
+      color: #bcbcbc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: #bdbdbd;
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .payment-card .provider {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .provider-name {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .small-badge {
+      font-size: 12px;
+      color: #111;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .payment-card p {
+      color: #c7c7c7;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .benefit-list li {
+      color: #d7d7d7;
+      font-size: 14px;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .benefit-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #fff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      color: #cfcfcf;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    input:focus {
+      border-color: rgba(255,255,255,0.22);
+      background: #121212;
+    }
+
+    .account-status {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: #121212;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .status-box h4 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .status-box p {
+      color: #c3c3c3;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 4px;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .list li {
+      color: #d0d0d0;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #121212;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      color: #8f8f8f;
+      font-size: 13px;
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-3,
+      .payment-grid,
+      .bottom-grid,
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main {
+        padding: 18px;
+      }
+
+      .welcome h1 {
+        font-size: 24px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">Ran <span>Payment</span></div>
+      <ul class="menu">
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#">Upgrade Premium Plus</a></li>
+        <li><a href="#">Upgrade Payment</a></li>
+        <li><a href="#">Registrasi Akun</a></li>
+        <li><a href="#">Status Akun</a></li>
+        <li><a href="#">Riwayat</a></li>
+        <li><a href="#">Pengaturan</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="welcome">
+          <h1>Ran Payment</h1>
+          <p>Dashboard premium untuk upgrade akun, menghubungkan metode pembayaran, dan registrasi akun dengan tampilan hitam putih modern.</p>
+        </div>
+        <div class="badge">● Premium Plus Aktif</div>
+      </div>
+
+      <!-- Stats -->
+      <section class="grid-3">
+        <div class="card">
+          <div class="stat-title">Saldo</div>
+          <div class="stat-value">Rp 5.000.000</div>
+          <div class="stat-sub">Saldo utama akun Ran Payment</div>
+        </div>
+        <div class="card">
+          <div class="stat-title">Status Akun</div>
+          <div class="stat-value">Premium Plus</div>
+          <div class="stat-sub">Akun aktif dan siap digunakan</div>
+        </div>
+        <div class="card">
+          <div class="stat-title">Metode Pembayaran</div>
+          <div class="stat-value">3 Aktif</div>
+          <div class="stat-sub">DANA, GoPay, dan OVO tersedia</div>
+        </div>
+      </section>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="card">
+          <h2>Upgrade Premium Plus</h2>
+          <p>
+            Aktifkan fitur premium, hubungkan metode pembayaran digital, dan registrasi akun
+            Ran Payment dalam satu dashboard hitam putih yang modern, rapi, dan siap dipakai.
+          </p>
+
+          <div class="chip-row">
+            <div class="chip">DANA</div>
+            <div class="chip">GoPay</div>
+            <div class="chip">OVO</div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary">Upgrade Sekarang</button>
+            <button class="btn btn-dark">Lihat Status Akun</button>
+          </div>
+
+          <ul class="benefit-list">
+            <li>Akses metode pembayaran digital lebih cepat</li>
+            <li>Dashboard premium dengan tampilan modern</li>
+            <li>Pengelolaan akun dan registrasi lebih praktis</li>
+            <li>Status akun dan layanan ditampilkan dalam satu halaman</li>
+          </ul>
+        </div>
+
+        <div class="card mini-status">
+          <div class="status-item">
+            <strong>Akun Ran Payment</strong>
+            <span>Akun sudah terdaftar di Ran Payment dan siap digunakan untuk mengelola fitur Premium Plus.</span>
+          </div>
+          <div class="status-item">
+            <strong>Status Layanan</strong>
+            <span>DANA, GoPay, dan OVO tersedia untuk dihubungkan ke akun Anda.</span>
+          </div>
+          <div class="status-item">
+            <strong>Registrasi</strong>
+            <span>Silakan lengkapi formulir registrasi untuk mengaktifkan fitur tambahan dan pengaturan akun.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upgrade Payment -->
+      <section>
+        <h3 class="section-title">Upgrade Payment</h3>
+        <p class="section-sub">
+          Pilih metode pembayaran yang ingin dihubungkan ke akun Ran Payment Anda.
+        </p>
+
+        <div class="payment-grid">
+          <div class="card payment-card">
+            <div class="provider">
+              <div class="provider-name">DANA</div>
+              <div class="small-badge">Tersedia</div>
+            </div>
+            <p>
+              Hubungkan metode pembayaran DANA ke akun Ran Payment untuk transaksi digital
+              yang lebih praktis dan cepat.
+            </p>
+            <button class="btn btn-primary">Hubungkan DANA</button>
+          </div>
+
+          <div class="card payment-card">
+            <div class="provider">
+              <div class="provider-name">GoPay</div>
+              <div class="small-badge">Tersedia</div>
+            </div>
+            <p>
+              Aktifkan GoPay sebagai metode pembayaran tambahan di akun Ran Payment Anda
+              dengan proses yang sederhana.
+            </p>
+            <button class="btn btn-primary">Hubungkan GoPay</button>
+          </div>
+
+          <div class="card payment-card">
+            <div class="provider">
+              <div class="provider-name">OVO</div>
+              <div class="small-badge">Tersedia</div>
+            </div>
+            <p>
+              Tambahkan OVO ke akun Ran Payment agar pembayaran menjadi lebih fleksibel
+              dan mudah diakses dari dashboard.
+            </p>
+            <button class="btn btn-primary">Hubungkan OVO</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Registration + Status -->
+      <section class="two-col">
+        <div class="card">
+          <h3 class="section-title">Registrasi Akun</h3>
+          <p class="section-sub">
+            Lengkapi data berikut untuk membuat atau melengkapi akun Ran Payment Anda.
+          </p>
+
+          <form class="form-grid">
+            <div class="input-group full">
+              <label>Nama Lengkap</label>
+              <input type="text" placeholder="Masukkan nama lengkap" />
+            </div>
+
+            <div class="input-group">
+              <label>Nomor HP</label>
+              <input type="text" placeholder="08xxxxxxxxxx" />
+            </div>
+
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="email@contoh.com" />
+            </div>
+
+            <div class="input-group">
+              <label>Username</label>
+              <input type="text" placeholder="Masukkan username" />
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <input type="password" placeholder="Masukkan password" />
+            </div>
+
+            <div class="input-group full">
+              <label>Konfirmasi Password</label>
+              <input type="password" placeholder="Ulangi password" />
+            </div>
+
+            <div class="input-group full">
+              <button type="button" class="btn btn-primary" style="width:100%;">Daftar Sekarang</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Status Akun Ran Payment</h3>
+          <p class="section-sub">
+            Ringkasan informasi akun, status premium, dan metode pembayaran yang tersedia.
+          </p>
+
+          <div class="account-status">
+            <div class="status-box">
+              <h4>Akun berhasil dibuat</h4>
+              <p>
+                Akun Anda telah terdaftar di Ran Payment. Anda dapat melanjutkan pengaturan akun,
+                registrasi data tambahan, dan memilih metode pembayaran yang ingin dihubungkan.
+              </p>
+              <div class="status-tags">
+                <div class="tag">Aktif</div>
+                <div class="tag">Premium Plus</div>
+                <div class="tag">Siap Digunakan</div>
+              </div>
+            </div>
+
+            <div class="status-box">
+              <h4>Metode pembayaran tersedia</h4>
+              <p>
+                DANA, GoPay, dan OVO tersedia untuk dihubungkan ke akun Ran Payment Anda sesuai kebutuhan transaksi.
+              </p>
+              <div class="status-tags">
+                <div class="tag">DANA</div>
+                <div class="tag">GoPay</div>
+                <div class="tag">OVO</div>
+              </div>
+            </div>
+
+            <div class="status-box">
+              <h4>Upgrade Premium Plus aktif</h4>
+              <p>
+                Fitur premium membantu pengelolaan akun dan tampilan dashboard yang lebih lengkap dalam satu halaman.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra cards -->
+      <section class="bottom-grid">
+        <div class="card">
+          <h3 class="section-title" style="font-size:18px;">Metode Pembayaran Aktif</h3>
+          <ul class="list">
+            <li>DANA tersedia untuk dihubungkan</li>
+            <li>GoPay tersedia untuk dihubungkan</li>
+            <li>OVO tersedia untuk dihubungkan</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title" style="font-size:18px;">Notifikasi</h3>
+          <ul class="list">
+            <li>Premium Plus aktif</li>
+            <li>Registrasi akun siap dilengkapi</li>
+            <li>Metode pembayaran tersedia</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title" style="font-size:18px;">Ringkasan</h3>
+          <ul class="list">
+            <li>Total saldo: Rp 5.000.000</li>
+            <li>Status akun: Aktif</li>
+            <li>Upgrade payment tersedia</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        © 2026 Ran Payment — Dashboard hitam putih premium
+      </div>
+    </main>
+  </div>
+</body>
+</html>
